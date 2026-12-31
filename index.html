@@ -1,0 +1,2121 @@
+```html
+
+<!DOCTYPE html>
+
+<html lang="bn">
+
+<head>
+
+&#x20;   <meta charset="UTF-8">
+
+&#x20;   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+&#x20;   <title>বিসিএস ও জব প্র্যাকটিস পোর্টাল — লাইভ মক টেস্ট ও লিডারবোর্ড</title>
+
+&#x20;   <!-- Tailwind CSS -->
+
+&#x20;   <script src="https://cdn.tailwindcss.com"></script>
+
+&#x20;   <!-- Google Fonts: Hind Siliguri \& Noto Sans Bengali for ultra-crisp Bengali text -->
+
+&#x20;   <link rel="preconnect" href="https://fonts.googleapis.com">
+
+&#x20;   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+&#x20;   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700\&family=Noto+Sans+Bengali:wght@400;500;600;700\&display=swap" rel="stylesheet">
+
+&#x20;   <!-- PWA Meta Tags for App-like experience -->
+
+&#x20;   <meta name="theme-color" content="#047857">
+
+&#x20;   <meta name="apple-mobile-web-app-capable" content="yes">
+
+&#x20;   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+&#x20;   <meta name="apple-mobile-web-app-title" content="বিসিএস পোর্টাল">
+
+&#x20;   <style>
+
+&#x20;       html, body {
+
+&#x20;           font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+
+&#x20;           background-color: #F8FAFC;
+
+&#x20;           color: #0F172A;
+
+&#x20;           -webkit-font-smoothing: antialiased;
+
+&#x20;           -moz-osx-font-smoothing: grayscale;
+
+&#x20;           text-rendering: optimizeLegibility;
+
+&#x20;       }
+
+&#x20;       .option-btn {
+
+&#x20;           transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+
+&#x20;       }
+
+&#x20;       .option-btn:active:not(:disabled) {
+
+&#x20;           transform: scale(0.99);
+
+&#x20;       }
+
+&#x20;       .no-scrollbar::-webkit-scrollbar { display: none; }
+
+&#x20;       .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+&#x20;       @keyframes slideUp {
+
+&#x20;           from { opacity: 0; transform: translateY(10px); }
+
+&#x20;           to { opacity: 1; transform: translateY(0); }
+
+&#x20;       }
+
+&#x20;       .animate-slide-up { animation: slideUp 0.25s ease-out forwards; }
+
+&#x20;   </style>
+
+</head>
+
+<body class="bg-\[#F8FAFC] text-\[#0F172A] min-h-screen flex flex-col">
+
+
+
+&#x20;   <!-- AUTH / APPROVAL GATE SCREEN (Blocks unauthorized users) -->
+
+&#x20;   <div id="auth-gate" class="fixed inset-0 z-\[100] bg-slate-900 flex items-center justify-center p-4 overflow-y-auto">
+
+&#x20;       <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full border-4 border-emerald-600 shadow-2xl animate-slide-up">
+
+&#x20;           <div class="text-center mb-6">
+
+&#x20;               <div class="w-14 h-14 rounded-2xl bg-emerald-700 text-white flex items-center justify-center font-bold text-3xl mx-auto mb-3 shadow-md">
+
+&#x20;                   ব
+
+&#x20;               </div>
+
+&#x20;               <h1 class="text-2xl font-bold text-slate-900">বিসিএস ও জব পোর্টাল</h1>
+
+&#x20;               <p class="text-sm font-semibold text-emerald-700 mt-1">সুরক্ষিত প্রবেশাধিকার • অ্যাডমিন নিয়ন্ত্রিত</p>
+
+&#x20;           </div>
+
+
+
+&#x20;           <!-- Tabs: Student Access vs Admin Login -->
+
+&#x20;           <div class="flex bg-slate-100 p-1 rounded-xl mb-5 border border-slate-300">
+
+&#x20;               <button onclick="window.switchAuthTab('student')" id="auth-tab-student" class="flex-1 py-2 rounded-lg text-sm font-bold bg-white text-slate-900 shadow-sm transition">
+
+&#x20;                   পরীক্ষার্থী প্রবেশ
+
+&#x20;               </button>
+
+&#x20;               <button onclick="window.switchAuthTab('admin')" id="auth-tab-admin" class="flex-1 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+
+&#x20;                   অ্যাডমিন লগইন
+
+&#x20;               </button>
+
+&#x20;           </div>
+
+
+
+&#x20;           <!-- Student Form -->
+
+&#x20;           <div id="auth-form-student" class="space-y-4">
+
+&#x20;               <div>
+
+&#x20;                   <label class="block text-sm font-bold text-slate-900 mb-1">আপনার পুরো নাম</label>
+
+&#x20;                   <input type="text" id="gate-name" placeholder="যেমন: তানভীর আহমেদ" class="w-full rounded-xl border-2 border-slate-300 px-4 py-3 text-base font-medium focus:outline-none focus:border-emerald-700">
+
+&#x20;               </div>
+
+&#x20;               <div>
+
+&#x20;                   <label class="block text-sm font-bold text-slate-900 mb-1">পাসওয়ার্ড</label>
+
+&#x20;                   <input type="password" id="gate-pass" placeholder="আপনার পাসওয়ার্ড দিন" class="w-full rounded-xl border-2 border-slate-300 px-4 py-3 text-base font-medium focus:outline-none focus:border-emerald-700">
+
+&#x20;               </div>
+
+&#x20;               <button onclick="window.handleStudentGate()" id="gate-submit-btn" class="w-full py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-base font-bold transition shadow-md">
+
+&#x20;                   প্রবেশ করুন / অনুমোদনের আবেদন করুন
+
+&#x20;               </button>
+
+&#x20;               <div id="gate-status-msg" class="hidden p-3.5 rounded-xl text-sm font-bold text-center border-2"></div>
+
+&#x20;           </div>
+
+
+
+&#x20;           <!-- Admin Form -->
+
+&#x20;           <div id="auth-form-admin" class="hidden space-y-4">
+
+&#x20;               <div>
+
+&#x20;                   <label class="block text-sm font-bold text-slate-900 mb-1">অ্যাডমিন পাসওয়ার্ড</label>
+
+&#x20;                   <input type="password" id="admin-gate-pass" placeholder="অ্যাডমিন পাসওয়ার্ড (ডিফল্ট: admin123)" onkeydown="if(event.key==='Enter') window.handleAdminGate()" class="w-full rounded-xl border-2 border-slate-300 px-4 py-3 text-base font-medium focus:outline-none focus:border-indigo-700">
+
+&#x20;               </div>
+
+&#x20;               <button onclick="window.handleAdminGate()" class="w-full py-3.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-base font-bold transition shadow-md">
+
+&#x20;                   অ্যাডমিন হিসেবে প্রবেশ করুন
+
+&#x20;               </button>
+
+&#x20;               <div id="admin-gate-msg" class="hidden p-3 rounded-xl text-sm font-bold text-center border-2 bg-rose-50 border-rose-300 text-rose-900"></div>
+
+&#x20;           </div>
+
+&#x20;       </div>
+
+&#x20;   </div>
+
+
+
+&#x20;   <!-- Header (Solid white, crisp border, no heavy blur) -->
+
+&#x20;   <header class="sticky top-0 z-40 bg-white border-b-2 border-slate-200 shadow-sm">
+
+&#x20;       <div class="max-w-5xl mx-auto px-4">
+
+&#x20;           <!-- Top Row: Brand \& Profile -->
+
+&#x20;           <div class="h-14 flex items-center justify-between gap-3">
+
+&#x20;               <!-- Brand -->
+
+&#x20;               <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="window.switchView('dashboard')">
+
+&#x20;                   <div class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+
+&#x20;                       ব
+
+&#x20;                   </div>
+
+&#x20;                   <div>
+
+&#x20;                       <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">বিসিএস ও জব পোর্টাল</h1>
+
+&#x20;                       <p class="text-\[11px] font-semibold text-emerald-700 hidden sm:block">লাইভ মক টেস্ট ও লিডারবোর্ড</p>
+
+&#x20;                   </div>
+
+&#x20;               </div>
+
+
+
+&#x20;               <!-- User Profile Badge -->
+
+&#x20;               <div class="flex items-center gap-2 shrink-0">
+
+&#x20;                   <button onclick="window.openProfileModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-900 text-sm font-bold transition" title="নাম পরিবর্তন করুন">
+
+&#x20;                       <span class="w-6 h-6 rounded-full bg-indigo-700 text-white flex items-center justify-center text-xs" id="user-avatar-initial">প</span>
+
+&#x20;                       <span id="user-display-name" class="hidden sm:inline max-w-\[110px] truncate">পরীক্ষার্থী</span>
+
+&#x20;                   </button>
+
+&#x20;                   <button onclick="window.logoutPortal()" class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 text-xs font-bold border border-rose-300 transition" title="লগআউট">
+
+&#x20;                       বের হোন
+
+&#x20;                   </button>
+
+&#x20;               </div>
+
+&#x20;           </div>
+
+
+
+&#x20;           <!-- Bottom Row: Clear, Wrapped Navigation Bar (No hidden scrolling!) -->
+
+&#x20;           <nav class="flex flex-wrap items-center gap-2 py-2.5 border-t border-slate-200">
+
+&#x20;               <button onclick="window.switchView('dashboard')" id="nav-dashboard" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition">
+
+&#x20;                   হোম
+
+&#x20;               </button>
+
+&#x20;               <button onclick="window.switchView('leaderboard')" id="nav-leaderboard" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition">
+
+&#x20;                   লিডারবোর্ড
+
+&#x20;               </button>
+
+&#x20;               <button onclick="window.switchView('history')" id="nav-history" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition">
+
+&#x20;                   ইতিহাস
+
+&#x20;               </button>
+
+&#x20;               <button onclick="window.switchView('add-question')" id="nav-add-question" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition">
+
+&#x20;                   + প্রশ্ন যোগ
+
+&#x20;               </button>
+
+&#x20;               <button onclick="window.switchView('admin')" id="nav-admin" class="hidden px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition bg-rose-600 hover:bg-rose-700 text-white shadow-sm flex items-center gap-1.5 border-2 border-rose-800">
+
+&#x20;                   <span>🛡️ অ্যাডমিন প্যানেল</span>
+
+&#x20;                   <span id="nav-admin-badge" class="hidden px-1.5 py-0.5 rounded-md bg-amber-400 text-slate-900 text-xs font-extrabold">০</span>
+
+&#x20;               </button>
+
+&#x20;           </nav>
+
+&#x20;       </div>
+
+&#x20;   </header>
+
+
+
+&#x20;   <!-- Toast Notification -->
+
+&#x20;   <div id="toast" class="fixed bottom-5 right-5 z-\[120] hidden bg-slate-900 text-white px-5 py-3 rounded-xl border border-slate-700 text-base font-semibold shadow-lg animate-slide-up"></div>
+
+
+
+&#x20;   <!-- Main Container -->
+
+&#x20;   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+
+
+&#x20;       <!-- Loading Banner (shown briefly while syncing) -->
+
+&#x20;       <div id="sync-status" class="hidden mb-4 px-4 py-2.5 rounded-xl bg-indigo-50 border-2 border-indigo-200 text-indigo-900 text-sm font-bold flex items-center gap-2">
+
+&#x20;           <span class="inline-block w-2.5 h-2.5 rounded-full bg-indigo-700 animate-pulse"></span>
+
+&#x20;           ক্লাউড ডাটাবেজের সাথে যুক্ত হচ্ছে...
+
+&#x20;       </div>
+
+
+
+&#x20;       <!-- VIEW 1: DASHBOARD -->
+
+&#x20;       <section id="view-dashboard" class="space-y-6 animate-slide-up">
+
+&#x20;           <!-- Hero Banner (Solid High Contrast) -->
+
+&#x20;           <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 border-2 border-slate-800">
+
+&#x20;               <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+
+&#x20;                   <div>
+
+&#x20;                       <span class="inline-block px-3 py-1 rounded-lg bg-emerald-600 text-white text-sm font-bold mb-3">
+
+&#x20;                           বিসিএস • ব্যাংক • প্রাথমিক • নিবন্ধন
+
+&#x20;                       </span>
+
+&#x20;                       <h2 class="text-2xl sm:text-3xl font-bold leading-snug text-white">
+
+&#x20;                           স্পষ্ট, দ্রুত ও স্থায়ী অনলাইন মক টেস্ট
+
+&#x20;                       </h2>
+
+&#x20;                       <p class="text-slate-200 text-base mt-2 max-w-xl">
+
+&#x20;                           নিয়মিত পরীক্ষা দিন, নিজের নামসহ গ্লোবাল লিডারবোর্ডে স্থান করে নিন এবং বন্ধুদের সাথে প্রশ্ন শেয়ার করুন।
+
+&#x20;                       </p>
+
+&#x20;                   </div>
+
+&#x20;                   <div class="grid grid-cols-3 gap-3 bg-slate-800 border border-slate-700 rounded-xl p-4 text-center shrink-0">
+
+&#x20;                       <div>
+
+&#x20;                           <div id="stat-total-questions" class="text-2xl font-bold text-emerald-400">০</div>
+
+&#x20;                           <div class="text-xs sm:text-sm font-semibold text-slate-200">মোট প্রশ্ন</div>
+
+&#x20;                       </div>
+
+&#x20;                       <div class="border-x border-slate-700 px-3">
+
+&#x20;                           <div id="stat-my-exams" class="text-2xl font-bold text-amber-400">০</div>
+
+&#x20;                           <div class="text-xs sm:text-sm font-semibold text-slate-200">আমার পরীক্ষা</div>
+
+&#x20;                       </div>
+
+&#x20;                       <div>
+
+&#x20;                           <div id="stat-total-participants" class="text-2xl font-bold text-sky-400">০</div>
+
+&#x20;                           <div class="text-xs sm:text-sm font-semibold text-slate-200">মোট স্কোর</div>
+
+&#x20;                       </div>
+
+&#x20;                   </div>
+
+&#x20;               </div>
+
+&#x20;           </div>
+
+
+
+&#x20;           <!-- Settings \& Quick Actions -->
+
+&#x20;           <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-slate-200 flex flex-wrap items-center justify-between gap-4">
+
+&#x20;               <label class="flex items-center gap-3 cursor-pointer text-base font-bold text-slate-900">
+
+&#x20;                   <input type="checkbox" id="negative-marking-toggle" checked class="w-5 h-5 accent-emerald-700 cursor-pointer">
+
+&#x20;                   নেগেটিভ মার্কিং চালু রাখুন (প্রতি ভুলে -০.৫০)
+
+&#x20;               </label>
+
+&#x20;               <div class="flex items-center gap-2 text-sm font-semibold text-slate-700">
+
+&#x20;                   <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+
+&#x20;                   ডাটাবেজ স্ট্যাটাস: <span id="db-status-text" class="text-emerald-700 font-bold">কানেক্ট হচ্ছে...</span>
+
+&#x20;               </div>
+
+&#x20;           </div>
+
+
+
+&#x20;           <!-- Category Grid -->
+
+&#x20;           <div>
+
+&#x20;               <h3 class="text-xl font-bold text-slate-900 mb-4">বিষয়ভিত্তিক পরীক্ষা নির্বাচন করুন</h3>
+
+&#x20;               <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+&#x20;           </div>
+
+&#x20;       </section>
+
+
+
+&#x20;       <!-- VIEW 2: ACTIVE EXAM -->
+
+&#x20;       <section id="view-exam" class="hidden animate-slide-up">
+
+&#x20;           <!-- Sticky Exam Bar -->
+
+&#x20;           <div class="sticky top-16 z-30 bg-white border-2 border-indigo-200 rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+
+&#x20;               <div>
+
+&#x20;                   <div id="exam-category-badge" class="text-xs sm:text-sm font-bold text-indigo-700">বিষয়</div>
+
+&#x20;                   <h2 id="exam-title" class="text-lg font-bold text-slate-900">মডেল টেস্ট</h2>
+
+&#x20;               </div>
+
+&#x20;               <div class="flex items-center gap-3">
+
+&#x20;                   <div id="exam-progress-pill" class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 text-sm sm:text-base font-bold">
+
+&#x20;                       উত্তর: ০/০
+
+&#x20;                   </div>
+
+&#x20;                   <div id="exam-timer-pill" class="px-4 py-2 rounded-xl bg-amber-100 border-2 border-amber-400 text-amber-950 text-base font-bold flex items-center gap-1.5">
+
+&#x20;                       ⏱ <span id="timer-display">০০:০০</span>
+
+&#x20;                   </div>
+
+&#x20;               </div>
+
+&#x20;           </div>
+
+
+
+&#x20;           <!-- Result Banner -->
+
+&#x20;           <div id="exam-result-banner" class="hidden mb-6 bg-white rounded-2xl p-6 border-2 border-emerald-600 text-center animate-slide-up">
+
+&#x20;               <div class="text-4xl mb-2">🏆</div>
+
+&#x20;               <h3 id="res-score-text" class="text-2xl sm:text-3xl font-bold text-slate-900 mb-1">প্রাপ্ত নম্বর: ০</h3>
+
+&#x20;               <p id="res-subtitle" class="text-base font-semibold text-slate-700 mb-4"></p>
+
+&#x20;               <div class="flex flex-wrap justify-center gap-2.5 text-sm sm:text-base font-bold">
+
+&#x20;                   <span id="res-correct" class="px-4 py-1.5 rounded-xl bg-emerald-100 border border-emerald-400 text-emerald-950">সঠিক: ০</span>
+
+&#x20;                   <span id="res-wrong" class="px-4 py-1.5 rounded-xl bg-rose-100 border border-rose-400 text-rose-950">ভুল: ০</span>
+
+&#x20;                   <span id="res-skipped" class="px-4 py-1.5 rounded-xl bg-slate-100 border border-slate-300 text-slate-900">বাদ: ০</span>
+
+&#x20;                   <span id="res-negative" class="px-4 py-1.5 rounded-xl bg-amber-100 border border-amber-400 text-amber-950">নেগেটিভ: ০</span>
+
+&#x20;               </div>
+
+&#x20;               <div class="mt-6 flex flex-wrap justify-center gap-3">
+
+&#x20;                   <button onclick="window.switchView('leaderboard')" class="px-6 py-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-base transition">
+
+&#x20;                       লিডারবোর্ডে অবস্থান দেখুন
+
+&#x20;                   </button>
+
+&#x20;                   <button onclick="window.switchView('dashboard')" class="px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-base transition">
+
+&#x20;                       নতুন পরীক্ষা দিন
+
+&#x20;                   </button>
+
+&#x20;               </div>
+
+&#x20;           </div>
+
+
+
+&#x20;           <!-- Questions Container -->
+
+&#x20;           <div id="exam-questions-container" class="space-y-4"></div>
+
+
+
+&#x20;           <!-- Footer Actions -->
+
+&#x20;           <div id="exam-actions" class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+
+&#x20;               <button onclick="window.submitExam()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-lg font-bold transition">
+
+&#x20;                   সাবমিট করুন ও ফলাফল দেখুন
+
+&#x20;               </button>
+
+&#x20;               <button onclick="window.confirmExitExam()" class="w-full sm:w-auto px-6 py-4 rounded-xl bg-white border-2 border-slate-300 hover:bg-slate-100 text-slate-900 text-base font-bold transition">
+
+&#x20;                   বাতিল করুন
+
+&#x20;               </button>
+
+&#x20;           </div>
+
+&#x20;       </section>
+
+
+
+&#x20;       <!-- VIEW 3: LEADERBOARD -->
+
+&#x20;       <section id="view-leaderboard" class="hidden space-y-4 animate-slide-up">
+
+&#x20;           <div class="bg-white rounded-2xl p-5 border-2 border-slate-200 flex flex-wrap items-center justify-between gap-3">
+
+&#x20;               <div>
+
+&#x20;                   <h2 class="text-2xl font-bold text-slate-900">গ্লোবাল লিডারবোর্ড</h2>
+
+&#x20;                   <p class="text-base text-slate-700">সকল পরীক্ষার্থীদের সর্বোচ্চ স্কোর ও মেধাতালিকা।</p>
+
+&#x20;               </div>
+
+&#x20;               <span class="px-3.5 py-1.5 rounded-xl bg-indigo-100 border border-indigo-300 text-indigo-900 text-sm font-bold">
+
+&#x20;                   লাইভ আপডেট
+
+&#x20;               </span>
+
+&#x20;           </div>
+
+&#x20;           <div class="bg-white rounded-2xl border-2 border-slate-200 overflow-hidden">
+
+&#x20;               <div class="overflow-x-auto">
+
+&#x20;                   <table class="w-full text-left border-collapse">
+
+&#x20;                       <thead class="bg-slate-100 border-b-2 border-slate-200 text-slate-900 text-sm sm:text-base">
+
+&#x20;                           <tr>
+
+&#x20;                               <th class="py-3.5 px-4 font-bold">স্থান</th>
+
+&#x20;                               <th class="py-3.5 px-4 font-bold">পরীক্ষার্থীর নাম</th>
+
+&#x20;                               <th class="py-3.5 px-4 font-bold">বিষয়</th>
+
+&#x20;                               <th class="py-3.5 px-4 font-bold text-right">প্রাপ্ত নম্বর</th>
+
+&#x20;                           </tr>
+
+&#x20;                       </thead>
+
+&#x20;                       <tbody id="leaderboard-body" class="divide-y divide-slate-200 text-base">
+
+&#x20;                           <tr>
+
+&#x20;                               <td colspan="4" class="py-10 text-center text-slate-600 font-semibold">ডাটা লোড হচ্ছে...</td>
+
+&#x20;                           </tr>
+
+&#x20;                       </tbody>
+
+&#x20;                   </table>
+
+&#x20;               </div>
+
+&#x20;           </div>
+
+&#x20;       </section>
+
+
+
+&#x20;       <!-- VIEW 4: MY HISTORY -->
+
+&#x20;       <section id="view-history" class="hidden space-y-4 animate-slide-up">
+
+&#x20;           <div class="bg-white rounded-2xl p-5 border-2 border-slate-200">
+
+&#x20;               <h2 class="text-2xl font-bold text-slate-900">আমার পরীক্ষার ইতিহাস</h2>
+
+&#x20;               <p class="text-base text-slate-700">আপনার অ্যাকাউন্ট থেকে দেওয়া সকল পরীক্ষার ফলাফল এখানে স্থায়ীভাবে সংরক্ষিত আছে।</p>
+
+&#x20;           </div>
+
+&#x20;           <div id="history-list" class="space-y-3"></div>
+
+&#x20;       </section>
+
+
+
+&#x20;       <!-- VIEW 5: ADD QUESTION -->
+
+&#x20;       <section id="view-add-question" class="hidden max-w-2xl mx-auto animate-slide-up">
+
+&#x20;           <div class="bg-white rounded-2xl p-6 sm:p-8 border-2 border-slate-200">
+
+&#x20;               <h2 class="text-2xl font-bold text-slate-900 mb-1">+ নতুন প্রশ্ন যোগ করুন (ক্লাউড)</h2>
+
+&#x20;               <p class="text-base text-slate-700 mb-6">আপনার যোগ করা প্রশ্ন স্থায়ীভাবে সেভ হবে এবং এই পোর্টালের <strong>সবাই</strong> পরীক্ষা দিতে পারবে।</p>
+
+
+
+&#x20;               <form id="add-q-form" onsubmit="window.handleAddQuestion(event)" class="space-y-4">
+
+&#x20;                   <div>
+
+&#x20;                       <label class="block text-base font-bold text-slate-900 mb-1.5">বিষয় নির্বাচন করুন</label>
+
+&#x20;                       <select id="new-q-category" required class="w-full rounded-xl border-2 border-slate-300 px-4 py-3 text-base font-medium bg-white text-slate-900 focus:outline-none focus:border-emerald-700">
+
+&#x20;                           <option value="আন্তর্জাতিক বিষয়াবলি">আন্তর্জাতিক বিষয়াবলি</option>
+
+&#x20;                           <option value="বাংলাদেশ বিষয়াবলি">বাংলাদেশ বিষয়াবলি</option>
+
+&#x20;                           <option value="বাংলা ভাষা ও সাহিত্য">বাংলা ভাষা ও সাহিত্য</option>
+
+&#x20;                           <option value="সাধারণ বিজ্ঞান">সাধারণ বিজ্ঞান</option>
+
+&#x20;                           <option value="ইংরেজি ভাষা ও সাহিত্য">ইংরেজি ভাষা ও সাহিত্য</option>
+
+&#x20;                       </select>
+
+&#x20;                   </div>
+
+&#x20;                   <div>
+
+&#x20;                       <label class="block text-base font-bold text-slate-900 mb-1.5">প্রশ্ন</label>
+
+&#x20;                       <textarea id="new-q-text" rows="2" required placeholder="এখানে প্রশ্নটি লিখুন..." class="w-full rounded-xl border-2 border-slate-300 px-4 py-3 text-base font-medium text-slate-900 focus:outline-none focus:border-emerald-700"></textarea>
+
+&#x20;                   </div>
+
+&#x20;                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+&#x20;                       <div>
+
+&#x20;                           <label class="block text-sm font-bold text-slate-900 mb-1">অপশন ক</label>
+
+&#x20;                           <input type="text" id="new-q-opt0" required class="w-full rounded-xl border-2 border-slate-300 px-4 py-2.5 text-base text-slate-900 focus:outline-none focus:border-emerald-700">
+
+&#x20;                       </div>
+
+&#x20;                       <div>
+
+&#x20;                           <label class="block text-sm font-bold text-slate-900 mb-1">অপশন খ</label>
+
+&#x20;                           <input type="text" id="new-q-opt1" required class="w-full rounded-xl border-2 border-slate-300 px-4 py-2.5 text-base text-slate-900 focus:outline-none focus:border-emerald-700">
+
+&#x20;                       </div>
+
+&#x20;                       <div>
+
+&#x20;                           <label class="block text-sm font-bold text-slate-900 mb-1">অপশন গ</label>
+
+&#x20;                           <input type="text" id="new-q-opt2" required class="w-full rounded-xl border-2 border-slate-300 px-4 py-2.5 text-base text-slate-900 focus:outline-none focus:border-emerald-700">
+
+&#x20;                       </div>
+
+&#x20;                       <div>
+
+&#x20;                           <label class="block text-sm font-bold text-slate-900 mb-1">অপশন ঘ</label>
+
+&#x20;                           <input type="text" id="new-q-opt3" required class="w-full rounded-xl border-2 border-slate-300 px-4 py-2.5 text-base text-slate-900 focus:outline-none focus:border-emerald-700">
+
+&#x20;                       </div>
+
+&#x20;                   </div>
+
+&#x20;                   <div>
+
+&#x20;                       <label class="block text-base font-bold text-slate-900 mb-1.5">সঠিক উত্তর</label>
+
+&#x20;                       <select id="new-q-correct" required class="w-full rounded-xl border-2 border-slate-300 px-4 py-3 text-base font-bold bg-white text-slate-900 focus:outline-none focus:border-emerald-700">
+
+&#x20;                           <option value="0">ক</option>
+
+&#x20;                           <option value="1">খ</option>
+
+&#x20;                           <option value="2">গ</option>
+
+&#x20;                           <option value="3">ঘ</option>
+
+&#x20;                       </select>
+
+&#x20;                   </div>
+
+&#x20;                   <div>
+
+&#x20;                       <label class="block text-base font-bold text-slate-900 mb-1.5">ব্যাখ্যা (ঐচ্ছিক)</label>
+
+&#x20;                       <textarea id="new-q-exp" rows="2" placeholder="উত্তরের সংক্ষিপ্ত ব্যাখ্যা..." class="w-full rounded-xl border-2 border-slate-300 px-4 py-3 text-base text-slate-900 focus:outline-none focus:border-emerald-700"></textarea>
+
+&#x20;                   </div>
+
+&#x20;                   <button type="submit" id="add-q-submit-btn" class="w-full py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-lg font-bold transition">
+
+&#x20;                       ক্লাউডে প্রশ্ন সংরক্ষণ করুন
+
+&#x20;                   </button>
+
+&#x20;               </form>
+
+&#x20;           </div>
+
+&#x20;       </section>
+
+
+
+&#x20;       <!-- VIEW 6: ADMIN PANEL -->
+
+&#x20;       <section id="view-admin" class="hidden space-y-6 animate-slide-up">
+
+&#x20;           <div class="bg-slate-900 text-white rounded-2xl p-6 border-2 border-rose-600 flex flex-wrap items-center justify-between gap-4">
+
+&#x20;               <div>
+
+&#x20;                   <span class="inline-block px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold mb-2">সুপার অ্যাডমিন কন্ট্রোল</span>
+
+&#x20;                   <h2 class="text-2xl font-bold">ইউজার অনুমোদন ও নিয়ন্ত্রণ প্যানেল</h2>
+
+&#x20;                   <p class="text-slate-300 text-sm mt-1">এখান থেকে নতুন ইউজারদের অনুমোদন (Approve) বা বাতিল (Block) করতে পারবেন।</p>
+
+&#x20;               </div>
+
+&#x20;               <div class="bg-slate-800 px-4 py-3 rounded-xl border border-slate-700 text-center">
+
+&#x20;                   <div id="admin-pending-count" class="text-2xl font-bold text-amber-400">০</div>
+
+&#x20;                   <div class="text-xs font-semibold text-slate-300">অপেক্ষমাণ আবেদন</div>
+
+&#x20;               </div>
+
+&#x20;           </div>
+
+
+
+&#x20;           <div class="bg-white rounded-2xl border-2 border-slate-200 overflow-hidden">
+
+&#x20;               <div class="p-4 bg-slate-100 border-b-2 border-slate-200 flex flex-wrap items-center justify-between gap-3">
+
+&#x20;                   <span class="font-bold text-slate-900 text-lg">সকল নিবন্ধিত ও অপেক্ষমাণ পরীক্ষার্থী</span>
+
+&#x20;                   <div class="flex items-center gap-2">
+
+&#x20;                       <button onclick="window.addManualApprovedUser()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold transition shadow-sm">
+
+&#x20;                           + সরাসরি ইউজার অ্যাপ্রুভ করুন
+
+&#x20;                       </button>
+
+&#x20;                       <button onclick="window.renderAdminPanel()" class="px-3.5 py-2 rounded-xl bg-white border-2 border-slate-300 hover:bg-slate-50 text-slate-900 text-xs sm:text-sm font-bold transition">
+
+&#x20;                           ↻ রিফ্রেশ করুন
+
+&#x20;                       </button>
+
+&#x20;                   </div>
+
+&#x20;               </div>
+
+&#x20;               <div class="overflow-x-auto">
+
+&#x20;                   <table class="w-full text-left border-collapse">
+
+&#x20;                       <thead class="bg-slate-50 border-b-2 border-slate-200 text-slate-900 text-sm">
+
+&#x20;                           <tr>
+
+&#x20;                               <th class="py-3 px-4 font-bold">নাম</th>
+
+&#x20;                               <th class="py-3 px-4 font-bold">পাসওয়ার্ড</th>
+
+&#x20;                               <th class="py-3 px-4 font-bold">অবস্থা (Status)</th>
+
+&#x20;                               <th class="py-3 px-4 font-bold text-right">নিয়ন্ত্রণ</th>
+
+&#x20;                           </tr>
+
+&#x20;                       </thead>
+
+&#x20;                       <tbody id="admin-users-body" class="divide-y divide-slate-200 text-base">
+
+&#x20;                           <tr><td colspan="4" class="py-8 text-center text-slate-600 font-semibold">ডাটা লোড হচ্ছে...</td></tr>
+
+&#x20;                       </tbody>
+
+&#x20;                   </table>
+
+&#x20;               </div>
+
+&#x20;           </div>
+
+&#x20;       </section>
+
+
+
+&#x20;   </main>
+
+
+
+&#x20;   <!-- Name / Profile Modal -->
+
+&#x20;   <div id="profile-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
+
+&#x20;       <div class="bg-white rounded-2xl p-6 max-w-md w-full border-2 border-slate-300 animate-slide-up">
+
+&#x20;           <h3 class="text-xl font-bold text-slate-900 mb-2">আপনার নাম লিখুন</h3>
+
+&#x20;           <p class="text-base text-slate-700 mb-4">এই নামটি গ্লোবাল লিডারবোর্ডে আপনার স্কোরের সাথে দেখানো হবে।</p>
+
+&#x20;           <input type="text" id="profile-name-input" placeholder="যেমন: তানভীর আহমেদ" class="w-full rounded-xl border-2 border-slate-300 px-4 py-3 text-base font-semibold text-slate-900 focus:outline-none focus:border-indigo-700 mb-4">
+
+&#x20;           <div class="flex justify-end gap-3">
+
+&#x20;               <button onclick="window.closeProfileModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 font-bold text-base">বাতিল</button>
+
+&#x20;               <button onclick="window.saveProfileName()" class="px-5 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-base">সংরক্ষণ করুন</button>
+
+&#x20;           </div>
+
+&#x20;       </div>
+
+&#x20;   </div>
+
+
+
+&#x20;   <!-- Custom Confirm Modal -->
+
+&#x20;   <div id="custom-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
+
+&#x20;       <div class="bg-white rounded-2xl p-6 max-w-sm w-full border-2 border-slate-300 text-center animate-slide-up">
+
+&#x20;           <h3 id="modal-title" class="text-xl font-bold text-slate-900 mb-2">নিশ্চিত করুন</h3>
+
+&#x20;           <p id="modal-desc" class="text-base text-slate-700 mb-5"></p>
+
+&#x20;           <div class="flex justify-center gap-3">
+
+&#x20;               <button onclick="window.closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 font-bold text-base">না</button>
+
+&#x20;               <button id="modal-confirm-btn" class="px-5 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-bold text-base">হ্যাঁ</button>
+
+&#x20;           </div>
+
+&#x20;       </div>
+
+&#x20;   </div>
+
+
+
+&#x20;   <footer class="text-center text-sm font-semibold text-slate-700 py-6 border-t-2 border-slate-200 bg-white">
+
+&#x20;       বিসিএস ও জব প্র্যাকটিস পোর্টাল • ক্লাউড ডাটাবেজ দ্বারা পরিচালিত
+
+&#x20;   </footer>
+
+
+
+&#x20;   <!-- Firebase SDK \& App Logic -->
+
+&#x20;   <script type="module">
+
+&#x20;       import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+
+&#x20;       import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+&#x20;       import { getFirestore, collection, addDoc, doc, setDoc, updateDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+
+
+&#x20;       // Environment globals
+
+&#x20;       const appId = typeof \_\_app\_id !== 'undefined' ? \_\_app\_id : 'bcs-job-portal-default';
+
+&#x20;       const firebaseConfig = typeof \_\_firebase\_config !== 'undefined' ? JSON.parse(\_\_firebase\_config) : null;
+
+
+
+&#x20;       let db = null;
+
+&#x20;       let auth = null;
+
+&#x20;       let currentUser = null;
+
+&#x20;       let userName = "পরীক্ষার্থী";
+
+&#x20;       let isAdmin = false;
+
+&#x20;       const ADMIN\_PASSWORD = "admin123"; // আপনি চাইলে এখান থেকে পাসওয়ার্ড পরিবর্তন করতে পারেন
+
+&#x20;       let registeredUsers = \[];
+
+
+
+&#x20;       // LocalStorage fallback helpers for offline/local mode
+
+&#x20;       const LOCAL\_USERS\_KEY = 'bcs\_portal\_registered\_users';
+
+&#x20;       function loadLocalUsers() {
+
+&#x20;           try {
+
+&#x20;               const raw = localStorage.getItem(LOCAL\_USERS\_KEY);
+
+&#x20;               return raw ? JSON.parse(raw) : \[];
+
+&#x20;           } catch (e) {
+
+&#x20;               return \[];
+
+&#x20;           }
+
+&#x20;       }
+
+&#x20;       function saveLocalUsers(users) {
+
+&#x20;           try {
+
+&#x20;               localStorage.setItem(LOCAL\_USERS\_KEY, JSON.stringify(users));
+
+&#x20;           } catch (e) {
+
+&#x20;               console.error('LocalStorage save error:', e);
+
+&#x20;           }
+
+&#x20;       }
+
+
+
+&#x20;       // Bengali utilities
+
+&#x20;       const bnDigits = \['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+
+&#x20;       const toBn = (n) => String(n).replace(/\\d/g, d => bnDigits\[d]);
+
+&#x20;       const optLabels = \['ক', 'খ', 'গ', 'ঘ'];
+
+
+
+&#x20;       // High-yield seed questions (including COP / Paris / COP-30)
+
+&#x20;       const seedQuestions = \[
+
+&#x20;           {
+
+&#x20;               category: "আন্তর্জাতিক বিষয়াবলি",
+
+&#x20;               question: "জাতিসংঘের প্রথম জলবায়ু সম্মেলন (COP-01) কবে ও কোথায় অনুষ্ঠিত হয়?",
+
+&#x20;               options: \["২০০৯, কোপেনহেগেন", "১৯৯৫, বার্লিন", "২০১৫, প্যারিস", "২০২৫, বেলেম"],
+
+&#x20;               correct: 1,
+
+&#x20;               explanation: "COP-01 ১৯৯৫ সালে জার্মানির বার্লিনে অনুষ্ঠিত হয়।"
+
+&#x20;           },
+
+&#x20;           {
+
+&#x20;               category: "আন্তর্জাতিক বিষয়াবলি",
+
+&#x20;               question: "প্যারিস জলবায়ু সম্মেলনের (COP-21) অন্য নাম কোনটি?",
+
+&#x20;               options: \["COP-15", "CMP-11", "COP-30", "UNFCCC-20"],
+
+&#x20;               correct: 1,
+
+&#x20;               explanation: "প্যারিস সম্মেলনের (COP-21) অন্য নাম CMP-11।"
+
+&#x20;           },
+
+&#x20;           {
+
+&#x20;               category: "আন্তর্জাতিক বিষয়াবলি",
+
+&#x20;               question: "প্যারিস জলবায়ু চুক্তি কবে কার্যকর হয়?",
+
+&#x20;               options: \["১২ ডিসেম্বর ২০১৫", "২২ এপ্রিল ২০১৬", "৪ নভেম্বর ২০১৬", "২৭ জানুয়ারি ২০২৬"],
+
+&#x20;               correct: 2,
+
+&#x20;               explanation: "গৃহীত হয় ১২ ডিসেম্বর ২০১৫, স্বাক্ষরিত ২২ এপ্রিল ২০১৬ এবং কার্যকর হয় ৪ নভেম্বর ২০১৬।"
+
+&#x20;           },
+
+&#x20;           {
+
+&#x20;               category: "আন্তর্জাতিক বিষয়াবলি",
+
+&#x20;               question: "প্যারিস জলবায়ু চুক্তিতে প্রথম ও সর্বশেষ স্বাক্ষরকারী দেশ যথাক্রমে কোন দুটি?",
+
+&#x20;               options: \["যুক্তরাষ্ট্র ও চীন", "ফ্রান্স ও ইরাক", "ব্রাজিল ও ভারত", "জার্মানি ও জাপান"],
+
+&#x20;               correct: 1,
+
+&#x20;               explanation: "প্রথম স্বাক্ষরকারী দেশ ফ্রান্স এবং সর্বশেষ স্বাক্ষরকারী দেশ ইরাক।"
+
+&#x20;           },
+
+&#x20;           {
+
+&#x20;               category: "আন্তর্জাতিক বিষয়াবলি",
+
+&#x20;               question: "COP-30 সম্মেলন কোথায় অনুষ্ঠিত হয়?",
+
+&#x20;               options: \["প্যারিস, ফ্রান্স", "কোপেনহেগেন, ডেনমার্ক", "বেলেম, ব্রাজিল", "বার্লিন, জার্মানি"],
+
+&#x20;               correct: 2,
+
+&#x20;               explanation: "COP-30 আমাজন রেইনফরেস্ট সংলগ্ন ব্রাজিলের বেলেম শহরে অনুষ্ঠিত হয়।"
+
+&#x20;           },
+
+&#x20;           {
+
+&#x20;               category: "আন্তর্জাতিক বিষয়াবলি",
+
+&#x20;               question: "COP-30 সম্মেলনের স্লোগান কী ছিল?",
+
+&#x20;               options: \["Climate Justice Now", "Global Mutirao", "Green Earth Pact", "Net Zero 2050"],
+
+&#x20;               correct: 1,
+
+&#x20;               explanation: "COP-30 সম্মেলনের স্লোগান ছিল Global Mutirao (বিশ্বব্যাপী সম্মিলিত প্রচেষ্টা)।"
+
+&#x20;           },
+
+&#x20;           {
+
+&#x20;               category: "আন্তর্জাতিক বিষয়াবলি",
+
+&#x20;               question: "COP-30-এ আলোচিত 'Tropical Forests Forever Facility' উদ্যোগটি কোন দেশের?",
+
+&#x20;               options: \["ডেনমার্ক", "ফ্রান্স", "ব্রাজিল", "ইরাক"],
+
+&#x20;               correct: 2,
+
+&#x20;               explanation: "বন রক্ষায় উৎসাহ দিতে ব্রাজিল এই তহবিলটি চালু করেছে।"
+
+&#x20;           },
+
+&#x20;           {
+
+&#x20;               category: "বাংলাদেশ বিষয়াবলি",
+
+&#x20;               question: "নিজস্ব তহবিলে 'Bangladesh Climate Change Trust Fund (BCCTF)' গঠিত হয় কত সালে?",
+
+&#x20;               options: \["২০০৯", "২০১০", "২০১৫", "২০১৬"],
+
+&#x20;               correct: 1,
+
+&#x20;               explanation: "বাংলাদেশ ২০১০ সালে নিজস্ব তহবিলে BCCTF গঠন করে।"
+
+&#x20;           },
+
+&#x20;           {
+
+&#x20;               category: "বাংলাদেশ বিষয়াবলি",
+
+&#x20;               question: "বাংলাদেশ প্যারিস জলবায়ু চুক্তিতে স্বাক্ষর করে কবে?",
+
+&#x20;               options: \["১২ ডিসেম্বর ২০১৫", "২২ এপ্রিল ২০১৬", "৪ নভেম্বর ২০১৬", "৩০ নভেম্বর ২০১৫"],
+
+&#x20;               correct: 1,
+
+&#x20;               explanation: "২২ এপ্রিল ২০১৬ (বিশ্ব ধরিত্রী দিবসে) বাংলাদেশ স্বাক্ষর করে।"
+
+&#x20;           },
+
+&#x20;           {
+
+&#x20;               category: "বাংলাদেশ বিষয়াবলি",
+
+&#x20;               question: "সংবিধানের কত নম্বর অনুচ্ছেদে 'আইনের দৃষ্টিতে সমতা'র কথা বলা হয়েছে?",
+
+&#x20;               options: \["২৬ নং", "২৭ নং", "২৮ নং", "৩১ নং"],
+
+&#x20;               correct: 1,
+
+&#x20;               explanation: "সংবিধানের ২৭ নং অনুচ্ছেদে আইনের দৃষ্টিতে সমতার কথা বলা হয়েছে।"
+
+&#x20;           },
+
+&#x20;           {
+
+&#x20;               category: "বাংলা ভাষা ও সাহিত্য",
+
+&#x20;               question: "বাংলা সাহিত্যের প্রাচীনতম নিদর্শন কোনটি?",
+
+&#x20;               options: \["শ্রীকৃষ্ণকীর্তন", "চর্যাপদ", "মঙ্গলকাব্য", "গীতগোবিন্দ"],
+
+&#x20;               correct: 1,
+
+&#x20;               explanation: "চর্যাপদ বাংলা ভাষা ও সাহিত্যের প্রাচীনতম নিদর্শন।"
+
+&#x20;           },
+
+&#x20;           {
+
+&#x20;               category: "বাংলা ভাষা ও সাহিত্য",
+
+&#x20;               question: "‘সংশয়’ শব্দের বিপরীত শব্দ কোনটি?",
+
+&#x20;               options: \["নির্ভয়", "বিস্ময়", "প্রত্যয়", "দ্বিধা"],
+
+&#x20;               correct: 2,
+
+&#x20;               explanation: "সংশয়-এর সঠিক বিপরীত শব্দ প্রত্যয়।"
+
+&#x20;           },
+
+&#x20;           {
+
+&#x20;               category: "সাধারণ বিজ্ঞান",
+
+&#x20;               question: "মানবদেহের সবচেয়ে বড় গ্রন্থি কোনটি?",
+
+&#x20;               options: \["অগ্ন্যাশয়", "যকৃত", "পিটুইটারি", "থাইরয়েড"],
+
+&#x20;               correct: 1,
+
+&#x20;               explanation: "যকৃত (Liver) হলো মানবদেহের সবচেয়ে বড় গ্রন্থি।"
+
+&#x20;           },
+
+&#x20;           {
+
+&#x20;               category: "সাধারণ বিজ্ঞান",
+
+&#x20;               question: "বায়ুমণ্ডলে নাইট্রোজেনের পরিমাণ শতকরা কত?",
+
+&#x20;               options: \["২০.৭১%", "৭৮.০২%", "০.০৩%", "০.৯৩%"],
+
+&#x20;               correct: 1,
+
+&#x20;               explanation: "বায়ুমণ্ডলে নাইট্রোজেনের পরিমাণ প্রায় ৭৮.০২%।"
+
+&#x20;           }
+
+&#x20;       ];
+
+
+
+&#x20;       // In-memory state synced with Firestore
+
+&#x20;       let cloudQuestions = \[];
+
+&#x20;       let allQuestions = \[...seedQuestions];
+
+&#x20;       let leaderboardData = \[];
+
+&#x20;       let myHistory = \[];
+
+
+
+&#x20;       let activeExam = {
+
+&#x20;           category: '',
+
+&#x20;           questions: \[],
+
+&#x20;           answers: \[],
+
+&#x20;           submitted: false,
+
+&#x20;           timerInterval: null,
+
+&#x20;           secondsLeft: 0,
+
+&#x20;           negativeMarking: true
+
+&#x20;       };
+
+
+
+&#x20;       // Toast helper
+
+&#x20;       function showToast(msg) {
+
+&#x20;           const el = document.getElementById('toast');
+
+&#x20;           el.textContent = msg;
+
+&#x20;           el.classList.remove('hidden');
+
+&#x20;           setTimeout(() => el.classList.add('hidden'), 3200);
+
+&#x20;       }
+
+
+
+&#x20;       // Modal helpers
+
+&#x20;       window.openModal = (title, desc, onConfirm) => {
+
+&#x20;           document.getElementById('modal-title').textContent = title;
+
+&#x20;           document.getElementById('modal-desc').textContent = desc;
+
+&#x20;           document.getElementById('modal-confirm-btn').onclick = () => {
+
+&#x20;               window.closeModal();
+
+&#x20;               onConfirm();
+
+&#x20;           };
+
+&#x20;           document.getElementById('custom-modal').classList.remove('hidden');
+
+&#x20;       };
+
+&#x20;       window.closeModal = () => document.getElementById('custom-modal').classList.add('hidden');
+
+
+
+&#x20;       window.openProfileModal = () => {
+
+&#x20;           document.getElementById('profile-name-input').value = userName;
+
+&#x20;           document.getElementById('profile-modal').classList.remove('hidden');
+
+&#x20;       };
+
+&#x20;       window.closeProfileModal = () => document.getElementById('profile-modal').classList.add('hidden');
+
+&#x20;       window.saveProfileName = () => {
+
+&#x20;           const val = document.getElementById('profile-name-input').value.trim();
+
+&#x20;           if (!val) return showToast('দয়া করে একটি নাম লিখুন।');
+
+&#x20;           userName = val;
+
+&#x20;           document.getElementById('user-display-name').textContent = userName;
+
+&#x20;           document.getElementById('user-avatar-initial').textContent = userName.charAt(0);
+
+&#x20;           window.closeProfileModal();
+
+&#x20;           showToast(`স্বাগতম, ${userName}!`);
+
+&#x20;       };
+
+
+
+&#x20;       // Initialize Firebase \& Auth
+
+&#x20;       async function initFirebase() {
+
+&#x20;           const statusText = document.getElementById('db-status-text');
+
+&#x20;           if (!firebaseConfig) {
+
+&#x20;               statusText.textContent = "লোকাল মোড (সচল)";
+
+&#x20;               registeredUsers = loadLocalUsers();
+
+&#x20;               renderAdminPanel();
+
+&#x20;               renderDashboard();
+
+&#x20;               return;
+
+&#x20;           }
+
+
+
+&#x20;           try {
+
+&#x20;               const app = initializeApp(firebaseConfig);
+
+&#x20;               auth = getAuth(app);
+
+&#x20;               db = getFirestore(app);
+
+
+
+&#x20;               if (typeof \_\_initial\_auth\_token !== 'undefined' \&\& \_\_initial\_auth\_token) {
+
+&#x20;                   const cred = await signInWithCustomToken(auth, \_\_initial\_auth\_token);
+
+&#x20;                   currentUser = cred.user;
+
+&#x20;               } else {
+
+&#x20;                   const cred = await signInAnonymously(auth);
+
+&#x20;                   currentUser = cred.user;
+
+&#x20;               }
+
+
+
+&#x20;               statusText.textContent = "ক্লাউড সচল (অনলাইন)";
+
+&#x20;               subscribeToCloudData();
+
+&#x20;           } catch (err) {
+
+&#x20;               console.error("Firebase init error:", err);
+
+&#x20;               statusText.textContent = "লোকাল মোড (সচল)";
+
+&#x20;               registeredUsers = loadLocalUsers();
+
+&#x20;               renderAdminPanel();
+
+&#x20;               renderDashboard();
+
+&#x20;           }
+
+&#x20;       }
+
+
+
+&#x20;       function subscribeToCloudData() {
+
+&#x20;           if (!db || !currentUser) return;
+
+
+
+&#x20;           // 0. Registered Users List for Approval System
+
+&#x20;           const usersCol = collection(db, 'artifacts', appId, 'public', 'data', 'registered\_users');
+
+&#x20;           onSnapshot(usersCol, (snapshot) => {
+
+&#x20;               registeredUsers = \[];
+
+&#x20;               snapshot.forEach(docSnap => registeredUsers.push({ id: docSnap.id, ...docSnap.data() }));
+
+&#x20;               renderAdminPanel();
+
+&#x20;           }, (err) => console.error("Users snapshot error:", err));
+
+
+
+&#x20;           // 1. Shared Public Question Bank
+
+&#x20;           const qCol = collection(db, 'artifacts', appId, 'public', 'data', 'questions');
+
+&#x20;           onSnapshot(qCol, (snapshot) => {
+
+&#x20;               cloudQuestions = \[];
+
+&#x20;               snapshot.forEach(doc => cloudQuestions.push({ id: doc.id, ...doc.data() }));
+
+&#x20;               allQuestions = \[...seedQuestions, ...cloudQuestions];
+
+&#x20;               renderDashboard();
+
+&#x20;           }, (err) => console.error("Questions snapshot error:", err));
+
+
+
+&#x20;           // 2. Global Leaderboard (public)
+
+&#x20;           const lbCol = collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard');
+
+&#x20;           onSnapshot(lbCol, (snapshot) => {
+
+&#x20;               const items = \[];
+
+&#x20;               snapshot.forEach(doc => items.push({ id: doc.id, ...doc.data() }));
+
+&#x20;               // Sort in JS memory (high score first)
+
+&#x20;               items.sort((a, b) => (b.score - a.score) || ((b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0)));
+
+&#x20;               leaderboardData = items;
+
+&#x20;               document.getElementById('stat-total-participants').textContent = toBn(leaderboardData.length);
+
+&#x20;               renderLeaderboard();
+
+&#x20;           }, (err) => console.error("Leaderboard snapshot error:", err));
+
+
+
+&#x20;           // 3. Private User History
+
+&#x20;           const histCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'history');
+
+&#x20;           onSnapshot(histCol, (snapshot) => {
+
+&#x20;               const items = \[];
+
+&#x20;               snapshot.forEach(doc => items.push({ id: doc.id, ...doc.data() }));
+
+&#x20;               items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+
+&#x20;               myHistory = items;
+
+&#x20;               document.getElementById('stat-my-exams').textContent = toBn(myHistory.length);
+
+&#x20;               renderHistory();
+
+&#x20;           }, (err) => console.error("History snapshot error:", err));
+
+&#x20;       }
+
+
+
+&#x20;       // View switcher
+
+&#x20;       window.switchView = (viewName) => {
+
+&#x20;           if (activeExam.timerInterval \&\& viewName !== 'exam' \&\& !activeExam.submitted) {
+
+&#x20;               clearInterval(activeExam.timerInterval);
+
+&#x20;               activeExam.timerInterval = null;
+
+&#x20;           }
+
+
+
+&#x20;           \['dashboard', 'exam', 'leaderboard', 'history', 'add-question', 'admin'].forEach(v => {
+
+&#x20;               const el = document.getElementById(`view-${v}`);
+
+&#x20;               if (el) el.classList.add('hidden');
+
+&#x20;               const btn = document.getElementById(`nav-${v}`);
+
+&#x20;               if (btn \&\& v !== 'admin') btn.className = "nav-btn px-3 py-2 rounded-xl text-sm sm:text-base font-bold whitespace-nowrap transition text-slate-700 hover:bg-slate-100";
+
+&#x20;           });
+
+
+
+&#x20;           const targetView = document.getElementById(`view-${viewName}`);
+
+&#x20;           if (targetView) targetView.classList.remove('hidden');
+
+&#x20;           const activeBtn = document.getElementById(`nav-${viewName}`);
+
+&#x20;           if (activeBtn \&\& viewName !== 'admin') activeBtn.className = "nav-btn px-3 py-2 rounded-xl text-sm sm:text-base font-bold whitespace-nowrap transition bg-indigo-700 text-white";
+
+
+
+&#x20;           if (viewName === 'dashboard') renderDashboard();
+
+&#x20;           if (viewName === 'leaderboard') renderLeaderboard();
+
+&#x20;           if (viewName === 'history') renderHistory();
+
+&#x20;           if (viewName === 'admin') renderAdminPanel();
+
+&#x20;           window.scrollTo({ top: 0, behavior: 'smooth' });
+
+&#x20;       };
+
+
+
+&#x20;       // --- AUTH \& APPROVAL GATE LOGIC ---
+
+&#x20;       window.switchAuthTab = (tab) => {
+
+&#x20;           const sForm = document.getElementById('auth-form-student');
+
+&#x20;           const aForm = document.getElementById('auth-form-admin');
+
+&#x20;           const sTab = document.getElementById('auth-tab-student');
+
+&#x20;           const aTab = document.getElementById('auth-tab-admin');
+
+&#x20;           if (tab === 'student') {
+
+&#x20;               sForm.classList.remove('hidden'); aForm.classList.add('hidden');
+
+&#x20;               sTab.className = "flex-1 py-2 rounded-lg text-sm font-bold bg-white text-slate-900 shadow-sm transition";
+
+&#x20;               aTab.className = "flex-1 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition";
+
+&#x20;           } else {
+
+&#x20;               aForm.classList.remove('hidden'); sForm.classList.add('hidden');
+
+&#x20;               aTab.className = "flex-1 py-2 rounded-lg text-sm font-bold bg-white text-slate-900 shadow-sm transition";
+
+&#x20;               sTab.className = "flex-1 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition";
+
+&#x20;           }
+
+&#x20;       };
+
+
+
+&#x20;       function showGateMsg(text, isError = false) {
+
+&#x20;           const el = document.getElementById('gate-status-msg');
+
+&#x20;           el.textContent = text;
+
+&#x20;           el.className = `p-3.5 rounded-xl text-sm font-bold text-center border-2 ${isError ? 'bg-rose-50 border-rose-300 text-rose-900' : 'bg-amber-50 border-amber-300 text-amber-900'}`;
+
+&#x20;           el.classList.remove('hidden');
+
+&#x20;       }
+
+
+
+&#x20;       window.handleAdminGate = () => {
+
+&#x20;           const rawPass = document.getElementById('admin-gate-pass').value;
+
+&#x20;           const pass = rawPass.trim();
+
+&#x20;           const msgEl = document.getElementById('admin-gate-msg');
+
+&#x20;           if (pass.toLowerCase() === ADMIN\_PASSWORD.toLowerCase()) {
+
+&#x20;               msgEl.classList.add('hidden');
+
+&#x20;               isAdmin = true;
+
+&#x20;               userName = "অ্যাডমিন";
+
+&#x20;               document.getElementById('user-display-name').textContent = userName;
+
+&#x20;               document.getElementById('user-avatar-initial').textContent = "অ";
+
+&#x20;               document.getElementById('nav-admin').classList.remove('hidden');
+
+&#x20;               document.getElementById('auth-gate').classList.add('hidden');
+
+&#x20;               showToast('অ্যাডমিন প্যানেলে স্বাগতম!');
+
+&#x20;           } else {
+
+&#x20;               msgEl.textContent = 'ভুল অ্যাডমিন পাসওয়ার্ড! ডিফল্ট পাসওয়ার্ড হলো: admin123';
+
+&#x20;               msgEl.classList.remove('hidden');
+
+&#x20;               showToast('ভুল অ্যাডমিন পাসওয়ার্ড!');
+
+&#x20;           }
+
+&#x20;       };
+
+
+
+&#x20;       window.handleStudentGate = async () => {
+
+&#x20;           const name = document.getElementById('gate-name').value.trim();
+
+&#x20;           const pass = document.getElementById('gate-pass').value.trim();
+
+&#x20;           if (!name || !pass) return showGateMsg('নাম এবং পাসওয়ার্ড উভয়ই দিন।', true);
+
+
+
+&#x20;           const existing = registeredUsers.find(u => u.name.toLowerCase() === name.toLowerCase());
+
+&#x20;           if (existing) {
+
+&#x20;               if (existing.password !== pass) {
+
+&#x20;                   return showGateMsg('ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।', true);
+
+&#x20;               }
+
+&#x20;               if (existing.status === 'pending') {
+
+&#x20;                   return showGateMsg('আপনার অ্যাকাউন্টটি এখনো অ্যাডমিনের অনুমোদনের অপেক্ষায় আছে। অনুমোদনের পর প্রবেশ করতে পারবেন।', false);
+
+&#x20;               }
+
+&#x20;               if (existing.status === 'blocked') {
+
+&#x20;                   return showGateMsg('অ্যাডমিন আপনার প্রবেশাধিকার বাতিল করেছেন।', true);
+
+&#x20;               }
+
+&#x20;               // Approved!
+
+&#x20;               userName = existing.name;
+
+&#x20;               document.getElementById('user-display-name').textContent = userName;
+
+&#x20;               document.getElementById('user-avatar-initial').textContent = userName.charAt(0);
+
+&#x20;               document.getElementById('auth-gate').classList.add('hidden');
+
+&#x20;               showToast(`স্বাগতম, ${userName}!`);
+
+&#x20;           } else {
+
+&#x20;               // Register new pending user
+
+&#x20;               if (db \&\& currentUser) {
+
+&#x20;                   try {
+
+&#x20;                       await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'registered\_users'), {
+
+&#x20;                           name,
+
+&#x20;                           password: pass,
+
+&#x20;                           status: 'pending',
+
+&#x20;                           createdAt: serverTimestamp()
+
+&#x20;                       });
+
+&#x20;                       showGateMsg('আপনার আবেদন জমা হয়েছে! অ্যাডমিন অনুমোদন (Approve) দিলে আপনি প্রবেশ করতে পারবেন।', false);
+
+&#x20;                   } catch (err) {
+
+&#x20;                       console.error(err);
+
+&#x20;                       showGateMsg('আবেদন জমা দিতে সমস্যা হয়েছে। আবার চেষ্টা করুন।', true);
+
+&#x20;                   }
+
+&#x20;               } else {
+
+&#x20;                   // Offline / Local mode registration
+
+&#x20;                   const newUser = {
+
+&#x20;                       id: 'local\_' + Date.now(),
+
+&#x20;                       name,
+
+&#x20;                       password: pass,
+
+&#x20;                       status: 'pending',
+
+&#x20;                       createdAtMs: Date.now()
+
+&#x20;                   };
+
+&#x20;                   registeredUsers.push(newUser);
+
+&#x20;                   saveLocalUsers(registeredUsers);
+
+&#x20;                   renderAdminPanel();
+
+&#x20;                   showGateMsg('আপনার আবেদন জমা হয়েছে! (লোকাল মোড) অ্যাডমিন প্যানেল থেকে অনুমোদন দিন।', false);
+
+&#x20;               }
+
+&#x20;           }
+
+&#x20;       };
+
+
+
+&#x20;       window.logoutPortal = () => {
+
+&#x20;           isAdmin = false;
+
+&#x20;           document.getElementById('nav-admin').classList.add('hidden');
+
+&#x20;           document.getElementById('gate-pass').value = '';
+
+&#x20;           document.getElementById('admin-gate-pass').value = '';
+
+&#x20;           document.getElementById('gate-status-msg').classList.add('hidden');
+
+&#x20;           document.getElementById('auth-gate').classList.remove('hidden');
+
+&#x20;           window.switchView('dashboard');
+
+&#x20;       };
+
+
+
+&#x20;       function renderAdminPanel() {
+
+&#x20;           const tbody = document.getElementById('admin-users-body');
+
+&#x20;           if (!tbody) return;
+
+&#x20;           const pendingCount = registeredUsers.filter(u => u.status === 'pending').length;
+
+&#x20;           document.getElementById('admin-pending-count').textContent = toBn(pendingCount);
+
+
+
+&#x20;           // Update clear badge on the top Admin button
+
+&#x20;           const navBadge = document.getElementById('nav-admin-badge');
+
+&#x20;           if (navBadge) {
+
+&#x20;               if (pendingCount > 0) {
+
+&#x20;                   navBadge.textContent = toBn(pendingCount);
+
+&#x20;                   navBadge.classList.remove('hidden');
+
+&#x20;               } else {
+
+&#x20;                   navBadge.classList.add('hidden');
+
+&#x20;               }
+
+&#x20;           }
+
+
+
+&#x20;           if (registeredUsers.length === 0) {
+
+&#x20;               tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-600 font-semibold">এখনো কোনো পরীক্ষার্থী আবেদন করেনি।</td></tr>`;
+
+&#x20;               return;
+
+&#x20;           }
+
+
+
+&#x20;           tbody.innerHTML = registeredUsers.map(u => {
+
+&#x20;               const statusBadge = u.status === 'approved'
+
+&#x20;                   ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold border border-emerald-300">অনুমোদিত</span>`
+
+&#x20;                   : u.status === 'blocked'
+
+&#x20;                   ? `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900 text-xs font-bold border border-rose-300">বাতিল</span>`
+
+&#x20;                   : `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold border border-amber-300">অপেক্ষমাণ</span>`;
+
+
+
+&#x20;               return `
+
+&#x20;                   <tr class="hover:bg-slate-50">
+
+&#x20;                       <td class="py-3 px-4 font-bold text-slate-900">${u.name}</td>
+
+&#x20;                       <td class="py-3 px-4 font-mono text-sm text-slate-700">${u.password}</td>
+
+&#x20;                       <td class="py-3 px-4">${statusBadge}</td>
+
+&#x20;                       <td class="py-3 px-4 text-right space-x-2 whitespace-nowrap">
+
+&#x20;                           ${u.status !== 'approved' ? `<button onclick="window.updateUserStatus('${u.id}', 'approved')" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">অনুমোদন দিন</button>` : ''}
+
+&#x20;                           ${u.status !== 'blocked' ? `<button onclick="window.updateUserStatus('${u.id}', 'blocked')" class="px-3 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold">ব্লক করুন</button>` : ''}
+
+&#x20;                       </td>
+
+&#x20;                   </tr>
+
+&#x20;               `;
+
+&#x20;           }).join('');
+
+&#x20;       }
+
+
+
+&#x20;       window.updateUserStatus = async (userId, newStatus) => {
+
+&#x20;           if (db \&\& currentUser \&\& !String(userId).startsWith('local\_')) {
+
+&#x20;               try {
+
+&#x20;                   await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'registered\_users', userId), { status: newStatus });
+
+&#x20;                   showToast(newStatus === 'approved' ? 'ইউজারকে অনুমোদন দেওয়া হয়েছে!' : 'ইউজারকে ব্লক করা হয়েছে।');
+
+&#x20;               } catch (err) {
+
+&#x20;                   console.error(err);
+
+&#x20;                   showToast('স্ট্যাটাস আপডেট করতে সমস্যা হয়েছে।');
+
+&#x20;               }
+
+&#x20;           } else {
+
+&#x20;               // Offline / Local mode status update
+
+&#x20;               const idx = registeredUsers.findIndex(u => u.id === userId);
+
+&#x20;               if (idx !== -1) {
+
+&#x20;                   registeredUsers\[idx].status = newStatus;
+
+&#x20;                   saveLocalUsers(registeredUsers);
+
+&#x20;                   renderAdminPanel();
+
+&#x20;                   showToast(newStatus === 'approved' ? 'ইউজারকে অনুমোদন দেওয়া হয়েছে!' : 'ইউজারকে ব্লক করা হয়েছে।');
+
+&#x20;               }
+
+&#x20;           }
+
+&#x20;       };
+
+
+
+&#x20;       window.addManualApprovedUser = async () => {
+
+&#x20;           const name = prompt('পরীক্ষার্থীর নাম লিখুন (যেমন: Mohammad Kayef):');
+
+&#x20;           if (!name || !name.trim()) return;
+
+&#x20;           const pass = prompt('তার জন্য পাসওয়ার্ড দিন (যেমন: 123456):');
+
+&#x20;           if (!pass || !pass.trim()) return;
+
+&#x20;           if (db \&\& currentUser) {
+
+&#x20;               try {
+
+&#x20;                   await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'registered\_users'), {
+
+&#x20;                       name: name.trim(),
+
+&#x20;                       password: pass.trim(),
+
+&#x20;                       status: 'approved',
+
+&#x20;                       createdAt: serverTimestamp()
+
+&#x20;                   });
+
+&#x20;                   showToast(`${name.trim()}-কে সরাসরি অনুমোদন দেওয়া হয়েছে!`);
+
+&#x20;               } catch (err) {
+
+&#x20;                   console.error(err);
+
+&#x20;                   showToast('ইউজার যোগ করতে সমস্যা হয়েছে।');
+
+&#x20;               }
+
+&#x20;           } else {
+
+&#x20;               // Offline / Local mode direct approve
+
+&#x20;               const newUser = {
+
+&#x20;                   id: 'local\_' + Date.now(),
+
+&#x20;                   name: name.trim(),
+
+&#x20;                   password: pass.trim(),
+
+&#x20;                   status: 'approved',
+
+&#x20;                   createdAtMs: Date.now()
+
+&#x20;               };
+
+&#x20;               registeredUsers.push(newUser);
+
+&#x20;               saveLocalUsers(registeredUsers);
+
+&#x20;               renderAdminPanel();
+
+&#x20;               showToast(`${name.trim()}-কে সরাসরি অনুমোদন দেওয়া হয়েছে! (লোকাল মোড)`);
+
+&#x20;           }
+
+&#x20;       };
+
+
+
+&#x20;       window.addManualApprovedUser = async () => {
+
+&#x20;           const name = prompt('পরীক্ষার্থীর নাম লিখুন (যেমন: Mohammad Kayef):');
+
+&#x20;           if (!name || !name.trim()) return;
+
+&#x20;           const pass = prompt('তার জন্য পাসওয়ার্ড দিন (যেমন: 123456):');
+
+&#x20;           if (!pass || !pass.trim()) return;
+
+&#x20;           if (!db) return showToast('ক্লাউড ডাটাবেজ কানেক্ট করা নেই।');
+
+&#x20;           try {
+
+&#x20;               await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'registered\_users'), {
+
+&#x20;                   name: name.trim(),
+
+&#x20;                   password: pass.trim(),
+
+&#x20;                   status: 'approved',
+
+&#x20;                   createdAt: serverTimestamp()
+
+&#x20;               });
+
+&#x20;               showToast(`${name.trim()}-কে সরাসরি অনুমোদন দেওয়া হয়েছে!`);
+
+&#x20;           } catch (err) {
+
+&#x20;               console.error(err);
+
+&#x20;               showToast('ইউজার যোগ করতে সমস্যা হয়েছে।');
+
+&#x20;           }
+
+&#x20;       };
+
+
+
+&#x20;       // Render Leaderboard
+
+&#x20;       function renderLeaderboard() {
+
+&#x20;           const tbody = document.getElementById('leaderboard-body');
+
+&#x20;           if (leaderboardData.length === 0) {
+
+&#x20;               tbody.innerHTML = `<tr><td colspan="4" class="py-10 text-center text-slate-600 font-semibold">এখনো কেউ পরীক্ষা দেয়নি। প্রথম পরীক্ষার্থী হিসেবে আপনার নাম তুলুন!</td></tr>`;
+
+&#x20;               return;
+
+&#x20;           }
+
+
+
+&#x20;           tbody.innerHTML = leaderboardData.slice(0, 50).map((item, idx) => {
+
+&#x20;               const rankBadge = idx === 0 ? '🥇 ১' : idx === 1 ? '🥈 ২' : idx === 2 ? '🥉 ৩' : toBn(idx + 1);
+
+&#x20;               return `
+
+&#x20;                   <tr class="hover:bg-slate-50">
+
+&#x20;                       <td class="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">${rankBadge}</td>
+
+&#x20;                       <td class="py-3.5 px-4 font-bold text-slate-900">${item.userName || 'পরীক্ষার্থী'}</td>
+
+&#x20;                       <td class="py-3.5 px-4 text-slate-700 font-medium">${item.category}</td>
+
+&#x20;                       <td class="py-3.5 px-4 font-bold text-emerald-700 text-right whitespace-nowrap">${toBn(item.score)} / ${toBn(item.total)}</td>
+
+&#x20;                   </tr>
+
+&#x20;               `;
+
+&#x20;           }).join('');
+
+&#x20;       }
+
+
+
+&#x20;       // Render Private History
+
+&#x20;       function renderHistory() {
+
+&#x20;           const list = document.getElementById('history-list');
+
+&#x20;           if (myHistory.length === 0) {
+
+&#x20;               list.innerHTML = `<div class="bg-white rounded-2xl p-10 text-center border-2 border-slate-200 text-slate-700 font-semibold text-base">এখনো কোনো পরীক্ষা দেননি। হোম পেজ থেকে একটি পরীক্ষা শুরু করুন!</div>`;
+
+&#x20;               return;
+
+&#x20;           }
+
+
+
+&#x20;           list.innerHTML = myHistory.map(h => `
+
+&#x20;               <div class="bg-white rounded-2xl p-5 border-2 border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+
+&#x20;                   <div>
+
+&#x20;                       <div class="text-sm font-semibold text-slate-600">${h.dateText || ''}</div>
+
+&#x20;                       <h4 class="text-lg font-bold text-slate-900">${h.category}</h4>
+
+&#x20;                       <div class="flex flex-wrap gap-2 mt-2 text-sm font-bold">
+
+&#x20;                           <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900">সঠিক: ${toBn(h.correct)}</span>
+
+&#x20;                           <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-900">ভুল: ${toBn(h.wrong)}</span>
+
+&#x20;                           <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-800">বাদ: ${toBn(h.skipped)}</span>
+
+&#x20;                       </div>
+
+&#x20;                   </div>
+
+&#x20;                   <div class="sm:text-right shrink-0">
+
+&#x20;                       <div class="text-2xl font-bold text-emerald-700">${toBn(h.score)} / ${toBn(h.total)}</div>
+
+&#x20;                       <div class="text-sm font-semibold text-slate-600">নেগেটিভ: -${toBn(h.negative)}</div>
+
+&#x20;                   </div>
+
+&#x20;               </div>
+
+&#x20;           `).join('');
+
+&#x20;       }
+
+
+
+&#x20;       // Add Question to Shared Cloud Database
+
+&#x20;       window.handleAddQuestion = async (e) => {
+
+&#x20;           e.preventDefault();
+
+&#x20;           const btn = document.getElementById('add-q-submit-btn');
+
+&#x20;           const newQ = {
+
+&#x20;               category: document.getElementById('new-q-category').value,
+
+&#x20;               question: document.getElementById('new-q-text').value.trim(),
+
+&#x20;               options: \[
+
+&#x20;                   document.getElementById('new-q-opt0').value.trim(),
+
+&#x20;                   document.getElementById('new-q-opt1').value.trim(),
+
+&#x20;                   document.getElementById('new-q-opt2').value.trim(),
+
+&#x20;                   document.getElementById('new-q-opt3').value.trim()
+
+&#x20;               ],
+
+&#x20;               correct: Number(document.getElementById('new-q-correct').value),
+
+&#x20;               explanation: document.getElementById('new-q-exp').value.trim(),
+
+&#x20;               addedBy: userName,
+
+&#x20;               createdAtMs: Date.now()
+
+&#x20;           };
+
+
+
+&#x20;           if (db \&\& currentUser) {
+
+&#x20;               btn.disabled = true;
+
+&#x20;               btn.textContent = "ক্লাউডে সেভ হচ্ছে...";
+
+&#x20;               try {
+
+&#x20;                   await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'questions'), { ...newQ, timestamp: serverTimestamp() });
+
+&#x20;                   e.target.reset();
+
+&#x20;                   showToast('প্রশ্নটি স্থায়ীভাবে ক্লাউডে যুক্ত হয়েছে! সবাই এটি দেখতে পাবে।');
+
+&#x20;                   window.switchView('dashboard');
+
+&#x20;               } catch (err) {
+
+&#x20;                   console.error("Add question error:", err);
+
+&#x20;                   showToast('প্রশ্ন যোগ করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
+
+&#x20;               } finally {
+
+&#x20;                   btn.disabled = false;
+
+&#x20;                   btn.textContent = "ক্লাউডে প্রশ্ন সংরক্ষণ করুন";
+
+&#x20;               }
+
+&#x20;           } else {
+
+&#x20;               allQuestions.push(newQ);
+
+&#x20;               e.target.reset();
+
+&#x20;               showToast('প্রশ্নটি যুক্ত হয়েছে!');
+
+&#x20;               window.switchView('dashboard');
+
+&#x20;           }
+
+&#x20;       };
+
+
+
+&#x20;       // Start App
+
+&#x20;       window.addEventListener('load', () => {
+
+&#x20;           window.switchView('dashboard');
+
+&#x20;           initFirebase();
+
+&#x20;       });
+
+&#x20;   </script>
+
+</body>
+
+</html>
+
+```
